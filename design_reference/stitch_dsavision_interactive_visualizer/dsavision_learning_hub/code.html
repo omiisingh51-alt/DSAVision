@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DSAVision - Learning Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#8c909f",
+                    "on-primary-fixed-variant": "#004395",
+                    "tertiary": "#4edea3",
+                    "on-primary-fixed": "#001a42",
+                    "surface": "#111319",
+                    "outline-variant": "#424754",
+                    "on-secondary-fixed": "#23005c",
+                    "surface-container-high": "#282a30",
+                    "surface-bright": "#373940",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "surface-container-highest": "#33343b",
+                    "on-secondary": "#3c0091",
+                    "primary-fixed": "#d8e2ff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-tint": "#adc6ff",
+                    "on-background": "#e2e2eb",
+                    "on-tertiary-container": "#00311f",
+                    "surface-container": "#1e1f26",
+                    "tertiary-container": "#00a572",
+                    "on-surface": "#e2e2eb",
+                    "inverse-surface": "#e2e2eb",
+                    "on-error": "#690005",
+                    "primary": "#adc6ff",
+                    "on-secondary-container": "#c4abff",
+                    "on-primary-container": "#00285d",
+                    "surface-variant": "#33343b",
+                    "error": "#ffb4ab",
+                    "secondary": "#d0bcff",
+                    "surface-container-low": "#191b22",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "tertiary-fixed": "#6ffbbe",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "on-tertiary-fixed": "#002113",
+                    "inverse-primary": "#005ac2",
+                    "on-error-container": "#ffdad6",
+                    "background": "#111319",
+                    "on-primary": "#002e6a",
+                    "on-surface-variant": "#c2c6d6",
+                    "secondary-fixed": "#e9ddff",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "primary-container": "#4d8eff",
+                    "error-container": "#93000a",
+                    "surface-dim": "#111319",
+                    "surface-container-lowest": "#0c0e14",
+                    "inverse-on-surface": "#2e3037",
+                    "secondary-container": "#571bc1",
+                    "on-tertiary": "#003824"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "gutter-desktop": "24px",
+                    "container-max": "1440px",
+                    "gutter-mobile": "16px",
+                    "unit": "4px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": [
+                            "Geist"
+                    ],
+                    "body-md": [
+                            "Geist"
+                    ],
+                    "body-lg": [
+                            "Geist"
+                    ],
+                    "headline-md": [
+                            "Geist"
+                    ],
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "display-lg": [
+                            "Geist"
+                    ],
+                    "headline-lg": [
+                            "Geist"
+                    ],
+                    "code-md": [
+                            "JetBrains Mono"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "code-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F1117;
+            color: #e2e2eb;
+        }
+        /* Custom Scrollbar for code blocks and sidebar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.5); /* Primary-ish */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #adc6ff; /* Primary */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface/80 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-outline-variant/20 shadow-[0_8px_32px_rgba(173,198,255,0.08)]">
+<div class="flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-headline-md text-headline-md font-bold tracking-tight text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dataset</span>
+                DSAVision
+            </a>
+<!-- Navigation Links (Web) -->
+<div class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-DEFAULT" href="#">Algorithms</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-DEFAULT" href="#">Visualizer</a>
+<a aria-current="page" class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 hover:bg-white/5 transition-all duration-300 px-3 rounded-DEFAULT" href="#">Learning</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-DEFAULT" href="#">Pricing</a>
+</div>
+<!-- Trailing Action (Web) -->
+<div class="hidden md:flex">
+<button class="font-label-sm text-label-sm bg-primary text-on-primary-container px-4 py-2 rounded-lg font-bold hover:shadow-[0_0_12px_rgba(173,198,255,0.5)] transition-all scale-95 active:scale-90 flex items-center gap-2">
+                    Get Started
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<button class="md:hidden text-on-surface-variant hover:text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Layout Grid -->
+<div class="flex-grow pt-16 flex w-full max-w-container-max mx-auto">
+<!-- Sidebar Navigation -->
+<aside class="w-80 hidden lg:flex flex-col border-r border-outline-variant/10 bg-surface-container-lowest overflow-y-auto h-[calc(100vh-4rem)] sticky top-16 shrink-0 py-6 px-4">
+<div class="mb-8 px-2">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Data Structures &amp; Algorithms</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Master the fundamentals through interactive visualization.</p>
+</div>
+<!-- Progress Widget -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 mb-8 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="flex justify-between items-end mb-2 relative z-10">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block mb-1">Course Progress</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">34%</span>
+</div>
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="w-full bg-surface-bright h-2 rounded-full overflow-hidden relative z-10">
+<div class="bg-primary h-full rounded-full w-[34%] shadow-[0_0_8px_rgba(173,198,255,0.8)]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-3 relative z-10">4/12 Modules Completed</p>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex-grow">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+                                Introduction
+                            </div>
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">functions</span>
+                                Big O Theory
+                            </div>
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium border-l-2 border-primary font-body-md text-body-md relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent"></div>
+<div class="flex items-center gap-3 relative z-10">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">sort</span>
+                                Sorting Basics
+                            </div>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary-container px-2 py-0.5 rounded-DEFAULT relative z-10">Current</span>
+</a>
+</li>
+<li>
+<div class="pl-10 pr-3 py-1 space-y-1 mt-1 border-l border-outline-variant/20 ml-[21px]">
+<a class="block px-3 py-1.5 rounded-DEFAULT text-primary font-medium bg-surface-container font-body-md text-body-md" href="#">Bubble Sort</a>
+<a class="block px-3 py-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-md text-body-md" href="#">Insertion Sort</a>
+<a class="block px-3 py-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-md text-body-md" href="#">Selection Sort</a>
+</div>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md mt-2" href="#">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                            Advanced Graphs
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-outline hover:text-on-surface-variant transition-colors font-body-md text-body-md cursor-not-allowed" href="#">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                            Dynamic Programming
+                        </a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-8 md:py-12 max-w-4xl mx-auto w-full">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant mb-6">
+<a class="hover:text-primary transition-colors" href="#">Learning Hub</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Sorting Basics</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Bubble Sort</span>
+</div>
+<!-- Article Header -->
+<header class="mb-12">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label-sm text-label-sm bg-surface-container-high border border-outline-variant/30 text-on-surface px-2 py-1 rounded-DEFAULT font-code-md text-code-md">Algorithm</span>
+<span class="font-label-sm text-label-sm bg-error-container/20 border border-error/30 text-error px-2 py-1 rounded-DEFAULT">O(n²) Time</span>
+<span class="font-label-sm text-label-sm bg-tertiary-container/20 border border-tertiary/30 text-tertiary px-2 py-1 rounded-DEFAULT">O(1) Space</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-4">Bubble Sort</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Bubble sort is a simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted.
+                </p>
+</header>
+<!-- Visualizer Embed (Placeholder for interactive element) -->
+<section class="mb-12">
+<div class="rounded-xl border border-outline-variant/20 bg-[#1A1D2E] overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface/50 pointer-events-none"></div>
+<!-- Toolbar for visualizer -->
+<div class="bg-surface-container-low border-b border-outline-variant/20 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">visibility</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Interactive Visualizer</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Slower">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Reset">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- The Visualization Canvas area -->
+<div class="h-64 sm:h-80 w-full relative flex items-end justify-center gap-2 p-8" style="background-image: radial-gradient(circle at center, rgba(173,198,255,0.05) 0%, transparent 70%);">
+<!-- Simulated Data Nodes (Bars) -->
+<div class="w-8 md:w-12 bg-surface-bright rounded-t-DEFAULT border border-outline-variant/30 h-[30%] flex items-end justify-center pb-2"><span class="font-label-sm text-label-sm text-on-surface-variant">12</span></div>
+<div class="w-8 md:w-12 bg-surface-bright rounded-t-DEFAULT border border-outline-variant/30 h-[70%] flex items-end justify-center pb-2"><span class="font-label-sm text-label-sm text-on-surface-variant">45</span></div>
+<!-- Active Nodes being compared -->
+<div class="w-8 md:w-12 bg-primary/20 rounded-t-DEFAULT border-2 border-primary h-[85%] relative flex items-end justify-center pb-2 shadow-[0_0_16px_rgba(173,198,255,0.3)]">
+<span class="font-label-sm text-label-sm text-primary font-bold">67</span>
+<div class="absolute -top-8 bg-surface-container px-2 py-1 rounded text-label-sm text-on-surface border border-outline-variant/20 whitespace-nowrap">Comparing</div>
+</div>
+<div class="w-8 md:w-12 bg-secondary/20 rounded-t-DEFAULT border-2 border-secondary h-[45%] flex items-end justify-center pb-2">
+<span class="font-label-sm text-label-sm text-secondary font-bold">23</span>
+</div>
+<div class="w-8 md:w-12 bg-surface-bright rounded-t-DEFAULT border border-outline-variant/30 h-[95%] flex items-end justify-center pb-2"><span class="font-label-sm text-label-sm text-on-surface-variant">89</span></div>
+<!-- Sorted Nodes -->
+<div class="w-8 md:w-12 bg-tertiary/10 rounded-t-DEFAULT border border-tertiary/50 h-[100%] flex items-end justify-center pb-2">
+<span class="font-label-sm text-label-sm text-tertiary">92</span>
+</div>
+</div>
+<!-- Play Controls -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-surface-container-high/90 backdrop-blur-md rounded-full border border-outline-variant/30 px-6 py-2 flex items-center gap-4 shadow-lg">
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined">skip_previous</span></button>
+<button class="text-on-surface hover:text-primary transition-colors scale-125"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined">skip_next</span></button>
+</div>
+</div>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-3 italic">Interactive visualization of Bubble Sort swapping elements 67 and 23.</p>
+</section>
+<!-- Text Content -->
+<div class="prose prose-invert max-w-none mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-8 mb-4">How it works</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 leading-relaxed">
+                    The algorithm gets its name from the way smaller or larger elements "bubble" to the top of the list. Because it only uses comparisons to operate on elements, it is a comparison sort. Although the algorithm is simple, it is too slow and impractical for most problems even when compared to insertion sort.
+                </p>
+<ol class="font-body-md text-body-md text-on-surface-variant list-decimal pl-5 space-y-2 mb-6">
+<li>Start at the beginning of the array.</li>
+<li>Compare the current element with the next element.</li>
+<li>If the current element is greater than the next element, swap them.</li>
+<li>Move to the next element and repeat step 2 until the end of the array is reached.</li>
+<li>Repeat steps 1-4 until no swaps are needed (the array is sorted).</li>
+</ol>
+</div>
+<!-- Code Block with Copy Button -->
+<section class="mb-12">
+<div class="flex items-center justify-between bg-[#13141a] border border-outline-variant/20 border-b-0 rounded-t-xl px-4 py-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">code</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">python</span>
+</div>
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors bg-surface-container px-2 py-1 rounded-md border border-outline-variant/10 hover:border-outline-variant/30">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+                        Copy
+                    </button>
+</div>
+<div class="bg-[#0D0F1A] border border-outline-variant/20 rounded-b-xl p-4 overflow-x-auto relative">
+<!-- Line numbers dimming effect -->
+<pre class="font-code-md text-code-md text-on-surface leading-loose"><code class="language-python">
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">1</span><span class="text-[#c4abff]">def</span> <span class="text-[#adc6ff]">bubble_sort</span>(arr):
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">2</span>    n = <span class="text-[#c4abff]">len</span>(arr)
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">3</span>    <span class="text-[#8c909f] italic"># Optimize by checking if any swap happened</span>
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">4</span>    <span class="text-[#c4abff]">for</span> i <span class="text-[#c4abff]">in</span> <span class="text-[#c4abff]">range</span>(n):
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">5</span>        swapped = <span class="text-[#4edea3]">False</span>
+<span class="text-[#1A1D2E] absolute inset-x-0 h-[28px] -z-10 mt-[2px]"></span><span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8 relative z-10">6</span>        <span class="text-[#c4abff] relative z-10">for</span> j <span class="text-[#c4abff] relative z-10">in</span> <span class="text-[#c4abff] relative z-10">range</span>(<span class="text-[#ffb4ab] relative z-10">0</span>, n - i - <span class="text-[#ffb4ab] relative z-10">1</span>): <span class="text-[#8c909f] italic relative z-10"># Highlighted line</span>
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">7</span>            <span class="text-[#c4abff]">if</span> arr[j] &gt; arr[j + <span class="text-[#ffb4ab]">1</span>]:
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">8</span>                arr[j], arr[j + <span class="text-[#ffb4ab]">1</span>] = arr[j + <span class="text-[#ffb4ab]">1</span>], arr[j]
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">9</span>                swapped = <span class="text-[#4edea3]">True</span>
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">10</span>        <span class="text-[#c4abff]">if</span> <span class="text-[#c4abff]">not</span> swapped:
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">11</span>            <span class="text-[#c4abff]">break</span>
+<span class="text-outline/50 select-none pr-4 border-r border-outline-variant/20 mr-4 inline-block text-right w-8">12</span>    <span class="text-[#c4abff]">return</span> arr
+                    </code></pre>
+</div>
+</section>
+<!-- Bottom Navigation / Next Steps -->
+<div class="flex justify-between items-center mt-16 pt-8 border-t border-outline-variant/10">
+<a class="flex flex-col gap-1 group" href="#">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span> Previous
+                    </span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium group-hover:text-primary transition-colors">Big O Theory</span>
+</a>
+<a class="flex flex-col gap-1 text-right group" href="#">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 justify-end">
+                        Next <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium group-hover:text-primary transition-colors">Insertion Sort</span>
+</a>
+</div>
+</main>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface w-full border-t border-outline-variant/10 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 gap-gutter-desktop max-w-container-max mx-auto">
+<!-- Brand & Copyright -->
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface">dataset</span>
+                    DSAVision
+                </span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 DSAVision. Powered by DSAVision.</p>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Documentation</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Changelog</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Status</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
